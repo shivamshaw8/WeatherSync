@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClimateSync | Weather Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-icon">☀</span> Climate<span>Sync</span></a>
+      <div class="live-label"><i></i> LIVE WEATHER</div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">WEATHER INTELLIGENCE</p>
+      <h1>Understand the sky.<br><span>Plan your day.</span></h1>
+      <p class="subheading">Real-time conditions and a five-day outlook for places around the world.</p>
+      <form id="search-form" class="search">
+        <span class="search-icon">⌕</span>
+        <input id="city-input" type="text" placeholder="Search city (e.g. Jamshedpur)" autocomplete="off" required>
+        <button type="submit" id="search-button">Search <span>→</span></button>
+      </form>
+      <p id="message" class="message" role="status">Try searching for a city to get started.</p>
+    </section>
+
+    <section id="weather-content" class="weather-content hidden">
+      <div class="section-heading">
+        <div><p class="eyebrow">CURRENT CONDITIONS</p><h2 id="location">—</h2></div>
+        <p class="updated">Updated <span id="updated">—</span></p>
+      </div>
+
+      <div class="main-card">
+        <div class="current-left">
+          <p class="condition-label">RIGHT NOW</p>
+          <div class="temperature"><span id="temperature">--</span><sup>°C</sup></div>
+          <p id="description" class="description">—</p>
+          <p class="feels">Feels like <span id="feels-like">--</span>°C</p>
+        </div>
+        <div class="weather-art"><img id="current-icon" alt="Current weather icon"></div>
+      </div>
+
+      <div class="metrics">
+        <article class="metric"><span class="metric-icon">💧</span><div><p>Humidity</p><strong id="humidity">--%</strong></div></article>
+        <article class="metric"><span class="metric-icon">〰</span><div><p>Wind speed</p><strong id="wind">-- m/s</strong></div></article>
+        <article class="metric"><span class="metric-icon">◉</span><div><p>Pressure</p><strong id="pressure">-- hPa</strong></div></article>
+        <article class="metric"><span class="metric-icon">◌</span><div><p>Visibility</p><strong id="visibility">-- km</strong></div></article>
+      </div>
+
+      <div class="forecast-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>5-day forecast</h2></div><span class="forecast-note">Daily outlook</span></div>
+      <div id="forecast" class="forecast-grid"></div>
+    </section>
+
+    <footer>Weather data provided by <a href="https://openweathermap.org/" target="_blank" rel="noreferrer">OpenWeather</a> · Built with Python & Flask</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
