@@ -3,7 +3,7 @@ from datetime import datetime
 from flask import Flask, jsonify, render_template, request
 import requests
 from dotenv import load_dotenv
-
+#load
 load_dotenv()
 app = Flask(__name__)
 API_KEY = os.getenv("OPENWEATHER_API_KEY", "").strip()
